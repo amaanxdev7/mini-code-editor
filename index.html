@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Code Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Activity Bar -->
+        <nav class="activity-bar">
+            <div class="top-actions">
+                <button class="icon-btn active" title="Explorer"><i class="ph ph-files"></i></button>
+                <button class="icon-btn" title="Search"><i class="ph ph-magnifying-glass"></i></button>
+                <button class="icon-btn" title="Source Control"><i class="ph ph-git-branch"></i></button>
+            </div>
+            <div class="bottom-actions">
+                <button class="icon-btn" title="Settings"><i class="ph ph-gear"></i></button>
+            </div>
+        </nav>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>EXPLORER</h2>
+                <i class="ph ph-dots-three"></i>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <i class="ph ph-caret-down"></i>
+                    <h3>MINI EDITOR</h3>
+                </div>
+                <div class="file-list">
+                    <div class="file-item active" data-target="html-editor">
+                        <i class="ph-fill ph-file-html" style="color: #e34f26;"></i>
+                        <span>index.html</span>
+                    </div>
+                    <div class="file-item" data-target="css-editor">
+                        <i class="ph-fill ph-file-css" style="color: #264de4;"></i>
+                        <span>style.css</span>
+                    </div>
+                    <div class="file-item" data-target="js-editor">
+                        <i class="ph-fill ph-file-js" style="color: #f7df1e;"></i>
+                        <span>script.js</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Editor Area -->
+        <main class="main-content">
+            <!-- Tabs -->
+            <div class="editor-tabs">
+                <div class="tab active" data-target="html-editor">
+                    <i class="ph-fill ph-file-html" style="color: #e34f26;"></i>
+                    <span>index.html</span>
+                </div>
+                <div class="tab" data-target="css-editor">
+                    <i class="ph-fill ph-file-css" style="color: #264de4;"></i>
+                    <span>style.css</span>
+                </div>
+                <div class="tab" data-target="js-editor">
+                    <i class="ph-fill ph-file-js" style="color: #f7df1e;"></i>
+                    <span>script.js</span>
+                </div>
+                <div class="run-container">
+                    <button id="run-btn" class="run-btn">
+                        <i class="ph-fill ph-play"></i> Run Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editor Split -->
+            <div class="editor-preview-split">
+                <!-- Text Areas -->
+                <div class="editors-container">
+                    <div class="editor-pane active" id="html-editor">
+                        <div class="pane-header">index.html</div>
+                        <textarea spellcheck="false" placeholder="<!-- Write your HTML here -->"></textarea>
+                    </div>
+                    <div class="editor-pane" id="css-editor">
+                        <div class="pane-header">style.css</div>
+                        <textarea spellcheck="false" placeholder="/* Write your CSS here */"></textarea>
+                    </div>
+                    <div class="editor-pane" id="js-editor">
+                        <div class="pane-header">script.js</div>
+                        <textarea spellcheck="false" placeholder="// Write your JavaScript here"></textarea>
+                    </div>
+                </div>
+
+                <!-- Preview -->
+                <div class="preview-container">
+                    <div class="pane-header">Preview</div>
+                    <iframe id="preview-iframe" title="Preview"></iframe>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="status-bar">
+        <div class="left-status">
+            <span class="status-item"><i class="ph ph-git-branch"></i> main</span>
+            <span class="status-item"><i class="ph ph-arrows-clockwise"></i></span>
+            <span class="status-item"><i class="ph ph-x-circle"></i> 0 &nbsp;<i class="ph ph-warning"></i> 0</span>
+        </div>
+        <div class="right-status">
+            <span class="status-item">Ln 1, Col 1</span>
+            <span class="status-item">Spaces: 4</span>
+            <span class="status-item">UTF-8</span>
+            <span class="status-item">CRLF</span>
+            <span class="status-item" id="lang-status">HTML</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

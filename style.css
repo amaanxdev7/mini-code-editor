@@ -1,0 +1,360 @@
+:root {
+    --bg-activity: #333333;
+    --bg-sidebar: #252526;
+    --bg-editor: #1e1e1e;
+    --bg-tabs: #2d2d2d;
+    --bg-tab-active: #1e1e1e;
+    --bg-status: #007acc;
+    --text-main: #cccccc;
+    --text-muted: #858585;
+    --accent: #007acc;
+    --border-color: #3e3e42;
+    --hover-bg: #2a2d2e;
+    
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-code: 'Fira Code', Consolas, 'Courier New', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-editor);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 22px); /* minus status bar */
+}
+
+/* Activity Bar */
+.activity-bar {
+    width: 48px;
+    background-color: var(--bg-activity);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 0;
+}
+
+.icon-btn {
+    width: 48px;
+    height: 48px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: color 0.2s;
+    position: relative;
+}
+
+.icon-btn:hover {
+    color: white;
+}
+
+.icon-btn.active {
+    color: white;
+}
+
+.icon-btn.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background-color: white;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: var(--bg-sidebar);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar-header {
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-header h2 {
+    font-weight: 400;
+}
+
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    padding: 4px 5px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.section-header i {
+    margin-right: 2px;
+    font-size: 14px;
+}
+
+.section-header:hover {
+    background-color: var(--hover-bg);
+}
+
+.file-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 20px;
+    cursor: pointer;
+    font-size: 13px;
+    gap: 6px;
+}
+
+.file-item:hover {
+    background-color: var(--hover-bg);
+}
+
+.file-item.active {
+    background-color: #37373d;
+    color: white;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Tabs */
+.editor-tabs {
+    display: flex;
+    background-color: var(--bg-tabs);
+    height: 35px;
+    align-items: stretch;
+    position: relative;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 6px;
+    background-color: var(--bg-tabs);
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    border-right: 1px solid var(--border-color);
+    min-width: 120px;
+    border-top: 1px solid transparent;
+}
+
+.tab:hover {
+    background-color: var(--hover-bg);
+}
+
+.tab.active {
+    background-color: var(--bg-tab-active);
+    color: white;
+    border-top: 1px solid var(--accent);
+}
+
+.run-container {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    padding-right: 15px;
+}
+
+.run-btn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.run-btn:hover {
+    background-color: #45a049;
+}
+
+.run-btn:active {
+    transform: scale(0.96);
+}
+
+/* Editor & Preview Split */
+.editor-preview-split {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.editors-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+    max-width: 50%;
+}
+
+.editor-pane {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+}
+
+.editor-pane.active {
+    display: flex;
+}
+
+.pane-header {
+    padding: 6px 15px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    background-color: var(--bg-editor);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+textarea {
+    flex: 1;
+    background-color: var(--bg-editor);
+    color: #9cdcfe; /* VS Code light blue for code */
+    font-family: var(--font-code);
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 15px;
+    border: none;
+    resize: none;
+    outline: none;
+    width: 100%;
+}
+
+#css-editor textarea {
+    color: #d7ba7d; /* VS Code yellow/gold for CSS */
+}
+
+#html-editor textarea {
+    color: #ce9178; /* VS Code string color, good enough for HTML */
+}
+
+textarea::placeholder {
+    color: #6a9955; /* VS Code comment color */
+    font-style: italic;
+}
+
+/* Custom Scrollbar for Textareas */
+textarea::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+textarea::-webkit-scrollbar-track {
+    background: var(--bg-editor);
+}
+
+textarea::-webkit-scrollbar-thumb {
+    background: #464646;
+    border: 3px solid var(--bg-editor);
+    border-radius: 7px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.preview-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+
+.preview-container .pane-header {
+    background-color: #f3f3f3;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+    box-shadow: none;
+}
+
+iframe {
+    flex: 1;
+    border: none;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+}
+
+/* Status Bar */
+.status-bar {
+    height: 22px;
+    background-color: var(--bg-status);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 11px;
+}
+
+.left-status, .right-status {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    height: 22px;
+    padding: 0 4px;
+}
+
+.status-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
